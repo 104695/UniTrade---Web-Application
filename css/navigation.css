@@ -1,0 +1,105 @@
+.nav {
+    --nav-ink: #1b4337;
+    --nav-muted: #425749;
+    --nav-line: #e4e4d8;
+    --nav-highlight: #edf1e6;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: .4rem 1.4rem;
+    padding: .65rem max(clamp(1rem, 3.5vw, 2rem), calc((100% - 71rem) / 2));
+    border-bottom: 1px solid var(--nav-line);
+    background: #fffef7;
+    color: var(--nav-ink);
+    font: .9rem/1.35 system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.nav .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    min-height: 2.65rem;
+    color: var(--nav-ink);
+    font-size: 1.24rem;
+    font-weight: 780;
+    letter-spacing: -.035em;
+    text-decoration: none;
+}
+
+.nav .brand::before {
+    content: '';
+    flex: 0 0 30px;
+    width: px;
+    height: 50px;
+    background: url('../assets/unitrade-shop-logo.png') center / contain no-repeat;
+}
+
+.nav .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .18rem .35rem;
+    min-width: 0;
+}
+
+.nav .nav-links a,
+.nav .logout-form button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    padding: .45rem .65rem;
+    border: 1px solid transparent;
+    border-radius: .5rem;
+    color: var(--nav-muted);
+    font: inherit;
+    font-weight: 620;
+    text-decoration: none;
+}
+
+.nav .nav-links a:hover,
+.nav .logout-form button:hover,
+body:has(.search-bar, .details, .back) .nav .nav-links a[href$="/catalogue.php"],
+body:has(.cart-page) .nav .nav-links a[href$="/cart.php"] {
+    background: var(--nav-highlight);
+    color: var(--nav-ink);
+}
+
+.nav .logout-form { margin: 0 0 0 .3rem; }
+
+.nav .logout-form button {
+    border-color: var(--nav-line);
+    background: transparent;
+    cursor: pointer;
+}
+
+.nav a:focus-visible,
+.nav button:focus-visible {
+    outline: 3px solid #795b25;
+    outline-offset: 2px;
+}
+
+@media (max-width: 42rem) {
+    .nav { padding-block: .55rem; }
+    .nav .nav-links { gap: .15rem .2rem; }
+    .nav .nav-links a, .nav .logout-form button { padding-inline: .4rem; }
+    .nav .logout-form { margin-left: .15rem; }
+}
+
+.nav .logout-form button {
+    background: #9a412e;
+    border-color: #9a412e;
+    color: #fff;
+    font-weight: 600;
+}
+
+.nav .logout-form button:hover {
+    background: #783123;
+    border-color: #783123;
+    color: #fff;
+}
+
+.nav .nav-links a,
+.nav .logout-form button {
+    box-sizing: border-box;
+}
